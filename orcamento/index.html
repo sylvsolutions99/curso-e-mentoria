@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pedido de orçamento Sylv Solutions</title>
 <meta name="claude:search" content="Formulário de pedido de orçamento da Sylv Solutions para inventário e valoração florestal. A pessoa marca o tipo de estudo, os dados, as parcelas, a área, o município e a data, e o WhatsApp abre com o resumo pronto. Mostra os valores base do processamento e do relatório de cada estudo e do pacote completo. Visual verde-escuro e amarelo, com a mensagem montada ao lado.">
-<meta name="description" content="Processamento de dados e relatório de inventário e valoração florestal. Veja os valores base e peça seu orçamento pelo WhatsApp.">
+<meta name="description" content="Processamento de dados e relatório de inventário e valoração florestal. Valores base e pedido de orçamento.">
 <link rel="canonical" href="https://sylvsolutions99.github.io/curso-e-mentoria/orcamento/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Orçamento de estudo florestal | Sylv Solutions">
-<meta property="og:description" content="Processamento de dados e relatório de inventário e valoração florestal. Veja os valores base e peça seu orçamento pelo WhatsApp.">
+<meta property="og:description" content="Processamento de dados e relatório de inventário e valoração florestal. Valores base e pedido de orçamento.">
 <meta property="og:url" content="https://sylvsolutions99.github.io/curso-e-mentoria/orcamento/">
 <meta property="og:image" content="https://sylvsolutions99.github.io/curso-e-mentoria/assets/logo.png">
 <meta name="theme-color" content="#1b4332">
@@ -74,7 +74,7 @@ aside h2{font-size:20px;line-height:1.3}
     <div><h2>Valoração de produtos florestais</h2><dl><dt>Processamento</dt><dd>R$ 1.500</dd><dt>Relatório</dt><dd>R$ 1.500</dd></dl></div>
     <div class="tudo"><h2>Pacote completo</h2><strong>R$ 6.000</strong><p>Inventário e valoração, com processamento e relatório</p></div>
   </div>
-  <p>Você coleta os dados e recebe os cálculos e o relatório prontos. Contrate só o que precisa: estes são valores base, que podem aumentar ou diminuir conforme a complexidade e o tamanho do relatório. Marque as opções e receba o valor do seu caso.</p>
+  <p>Valores base. Podem aumentar ou diminuir conforme a complexidade e o tamanho do relatório. Marque abaixo o que você precisa.</p>
 </div></header>
 <main><div class="w">
 <form id="f" novalidate>
@@ -136,8 +136,8 @@ aside h2{font-size:20px;line-height:1.3}
   <h2>Seu pedido</h2>
   <div id="msg"></div>
   <p id="base" hidden>Valor base <b></b></p>
-  <a class="bt" id="enviar" href="https://wa.me/5594991673428" target="_blank" rel="noopener">Receber meu orçamento</a>
-  <p id="aviso" role="status">Com a planilha ou o termo de referência na conversa, você recebe um valor mais preciso.</p>
+  <a class="bt" id="enviar" href="https://wa.me/5594991673428" target="_blank" rel="noopener">Pedir orçamento</a>
+  <p id="aviso" role="status">O pedido abre pronto no WhatsApp.</p>
 </aside>
 </div></main>
 <script>
@@ -217,7 +217,7 @@ aside h2{font-size:20px;line-height:1.3}
       [(!val('data') || val('data') < $('data').min) && !$('semdata').checked, 'data', 'Escolha a data ou marque "Sem data definida".']
     ].find(x => x[0]);
     $('aviso').className = falta ? 'erro' : '';
-    $('aviso').textContent = falta ? falta[2] : 'O WhatsApp abre com o seu pedido pronto. É só enviar.';
+    $('aviso').textContent = falta ? falta[2] : 'O pedido abre pronto no WhatsApp.';
     if (falta) { e.preventDefault(); $(falta[1]).focus(); $(falta[1]).closest('fieldset,.campo').scrollIntoView({block: 'center'}); }
   });
   atualiza();
