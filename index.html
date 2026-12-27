@@ -84,6 +84,11 @@ label{display:grid;gap:6px;font-weight:500;font-size:15px}
 input,select,textarea{width:100%;font:16px/1.4 Poppins,system-ui,sans-serif;color:var(--tinta);background:#fff;border:1.5px solid #8ba394;border-radius:8px;padding:12px 14px;min-height:50px}
 textarea{resize:vertical;min-height:96px}
 form :focus-visible{outline-color:var(--folha);outline-offset:1px}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:500;font-size:15px;padding:0;margin-bottom:8px}
+.op{display:flex;flex-wrap:wrap;gap:8px}.op label{display:block;position:relative;font-size:15px}
+.op input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.op span{display:flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid #8ba394;border-radius:8px}
+.op input:checked+span{background:var(--verde);border-color:var(--verde);color:#fff}.op input:focus-visible+span{outline:3px solid var(--folha);outline-offset:2px}
 #aviso{font-size:14px;color:var(--texto)}#aviso.erro{color:#a3260f;font-weight:500}
 
 .serv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin:36px 0}
@@ -157,11 +162,11 @@ footer .marca{color:#fff}footer p{font-size:15px}
     <h2>Mentoria com a planilha ajustada ao seu caso</h2>
     <p class="intro">Cada inventário pede uma coisa. A planilha é preparada para o seu, e você aprende a usar cada parte dela.</p>
     <ol class="passos">
-      <li><h3>Você passa o seu contexto</h3><p>O que precisa calcular, o órgão, a área e como estão os dados de campo.</p></li>
+      <li><h3>Você passa o seu contexto</h3><p>O que precisa processar, o tipo de levantamento, o estado e o que você coleta em campo.</p></li>
       <li><h3>A planilha é ajustada em 2 a 3 dias</h3><p>Níveis de inclusão, cálculos e tabelas conforme o que você passou.</p></li>
       <li><h3>Você recebe a planilha com a mentoria de uso</h3><p>Do preenchimento aos resultados, com os detalhes e as dicas de quem trabalha com ela.</p></li>
     </ol>
-    <a class="bt" href="#contato">Passar o meu contexto</a>
+    <a class="bt" href="#f">Passar o meu contexto</a>
   </div>
   <figure><video controls preload="none" playsinline poster="assets/planilha-como-funciona.jpg" src="https://sylvsolutions99.github.io/sylv-videos/reels/planilha-como-funciona.mp4" aria-label="Como a planilha funciona"></video><figcaption>Como a planilha funciona, com dados fictícios</figcaption></figure>
 </div></section>
@@ -169,8 +174,8 @@ footer .marca{color:#fff}footer p{font-size:15px}
 <section class="faixa verde" id="contato"><div class="w duas">
   <div>
     <h2>Converse sobre a mentoria</h2>
-    <p class="intro">Conte o que você precisa e o seu contexto. A resposta vem de um engenheiro florestal que trabalha com inventário e valoração.</p>
-    <details><summary>Preciso já saber processar inventário?</summary><p>Não. Diga no contexto em que ponto você está, e a mentoria começa dali.</p></details>
+    <p class="intro">Selecione o seu caso e envie. A resposta vem de um engenheiro florestal que trabalha com inventário e valoração.</p>
+    <details><summary>Preciso já saber processar inventário?</summary><p>Não. A mentoria começa do ponto em que você está.</p></details>
     <details><summary>Preciso ser engenheiro florestal?</summary><p>Para aprender e processar dados, não. Já assinar o relatório como responsável técnico exige profissional habilitado, com registro no conselho.</p></details>
     <details><summary>A planilha é vendida separada?</summary><p>Não. Ela é ajustada ao seu caso e entregue junto com a mentoria de uso.</p></details>
     <details><summary>Em quanto tempo recebo a planilha?</summary><p>Em 2 a 3 dias, depois que você passa o contexto e a mentoria é fechada.</p></details>
@@ -178,11 +183,13 @@ footer .marca{color:#fff}footer p{font-size:15px}
     <a class="bt v duv" href="https://wa.me/5594991673428?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20mentoria%20em%20invent%C3%A1rio%20e%20valora%C3%A7%C3%A3o%20florestal." target="_blank" rel="noopener">Tirar uma dúvida</a>
   </div>
   <form id="f" novalidate>
-    <h3>Quero saber da mentoria</h3>
-    <label for="nome">Seu nome<input id="nome" name="nome" autocomplete="name" maxlength="80"></label>
-    <label for="precisa">O que você precisa<select id="precisa" name="precisa"><option value="">Escolha uma opção</option><option>Inventário florestal</option><option>Valoração de produtos florestais</option><option>Inventário e valoração</option></select></label>
-    <label for="meta">O que você quer alcançar<select id="meta" name="meta"><option value="">Escolha uma opção</option><option>Trabalhar de casa para empresas</option><option>Fazer disso minha renda principal</option><option>Ter uma segunda renda</option><option>Melhorar no trabalho que já faço</option></select></label>
-    <label for="duvida">Seu contexto (opcional)<textarea id="duvida" name="duvida" maxlength="600" placeholder="Órgão, tamanho da área, como estão os dados, o que você já sabe fazer"></textarea></label>
+    <h3>Selecione o seu caso</h3>
+    <fieldset id="g-uso"><legend>Para que você vai usar?</legend><div class="op"><label for="uso0"><input type="radio" id="uso0" name="uso" value="Trabalho"><span>Trabalho</span></label><label for="uso1"><input type="radio" id="uso1" name="uso" value="Estudo"><span>Estudo</span></label><label for="uso2"><input type="radio" id="uso2" name="uso" value="Atender clientes"><span>Atender clientes</span></label></div></fieldset>
+    <fieldset id="g-servico"><legend>O que você precisa processar?</legend><div class="op"><label for="servico0"><input type="radio" id="servico0" name="servico" value="Inventário florestal"><span>Inventário florestal</span></label><label for="servico1"><input type="radio" id="servico1" name="servico" value="Valoração de produtos florestais"><span>Valoração de produtos florestais</span></label><label for="servico2"><input type="radio" id="servico2" name="servico" value="Os dois"><span>Os dois</span></label></div></fieldset>
+    <fieldset id="g-metodo"><legend>Como é o levantamento?</legend><div class="op"><label for="metodo0"><input type="radio" id="metodo0" name="metodo" value="Censo"><span>Censo</span></label><label for="metodo1"><input type="radio" id="metodo1" name="metodo" value="Amostragem por parcelas"><span>Amostragem por parcelas</span></label><label for="metodo2"><input type="radio" id="metodo2" name="metodo" value="Os dois"><span>Os dois</span></label></div></fieldset>
+    <label for="estado">Em qual estado?<select id="estado" name="estado"><option value="">Escolha o estado</option><option>Acre</option><option>Alagoas</option><option>Amapá</option><option>Amazonas</option><option>Bahia</option><option>Ceará</option><option>Distrito Federal</option><option>Espírito Santo</option><option>Goiás</option><option>Maranhão</option><option>Mato Grosso</option><option>Mato Grosso do Sul</option><option>Minas Gerais</option><option>Pará</option><option>Paraíba</option><option>Paraná</option><option>Pernambuco</option><option>Piauí</option><option>Rio de Janeiro</option><option>Rio Grande do Norte</option><option>Rio Grande do Sul</option><option>Rondônia</option><option>Roraima</option><option>Santa Catarina</option><option>São Paulo</option><option>Sergipe</option><option>Tocantins</option></select></label>
+    <fieldset id="g-var"><legend>O que você coleta em campo? Marque tudo o que coleta.</legend><div class="op"><label for="var0"><input type="checkbox" id="var0" name="var" value="Espécie"><span>Espécie</span></label><label for="var1"><input type="checkbox" id="var1" name="var" value="CAP ou DAP"><span>CAP ou DAP</span></label><label for="var2"><input type="checkbox" id="var2" name="var" value="Altura total"><span>Altura total</span></label><label for="var3"><input type="checkbox" id="var3" name="var" value="Altura comercial"><span>Altura comercial</span></label><label for="var4"><input type="checkbox" id="var4" name="var" value="Qualidade do fuste"><span>Qualidade do fuste</span></label><label for="var5"><input type="checkbox" id="var5" name="var" value="Coordenadas"><span>Coordenadas</span></label><label for="var6"><input type="checkbox" id="var6" name="var" value="Outras"><span>Outras</span></label></div></fieldset>
+    <label for="obs">Observação (opcional)<textarea id="obs" name="obs" maxlength="600"></textarea></label>
     <a class="bt" id="enviar" href="https://wa.me/5594991673428?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Sylv%20e%20quero%20saber%20da%20mentoria%20em%20invent%C3%A1rio%20e%20valora%C3%A7%C3%A3o%20florestal." target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
     <p id="aviso" role="status">O WhatsApp abre com a mensagem pronta. É só enviar.</p>
   </form>
@@ -225,15 +232,25 @@ footer .marca{color:#fff}footer p{font-size:15px}
   const $ = id => document.getElementById(id);
   const aviso = $('aviso'), enviar = $('enviar');
   const diz = (t, erro) => { aviso.textContent = t; aviso.className = erro ? 'erro' : ''; };
-  const texto = () => `Olá! Quero a mentoria com a planilha ajustada ao meu caso.\nNome: ${$('nome').value.trim()}\nPreciso de: ${$('precisa').value}\nQuero: ${$('meta').value}` +
-    ($('duvida').value.trim() ? `\nMeu contexto: ${$('duvida').value.trim()}` : '');
+  const marcado = n => [...document.querySelectorAll(`input[name="${n}"]:checked`)].map(i => i.value).join(', ');
+  const valor = n => n === 'estado' ? $('estado').value : marcado(n);
+  const PERGUNTAS = [
+    ['uso', 'Uso', 'Escolha para que você vai usar.'],
+    ['servico', 'Preciso processar', 'Escolha o que você precisa processar.'],
+    ['metodo', 'Levantamento', 'Escolha como é o levantamento.'],
+    ['estado', 'Estado', 'Escolha o estado.'],
+    ['var', 'Coleto em campo', 'Marque o que você coleta em campo.']
+  ];
+  const texto = () => ['Olá! Quero a mentoria com a planilha ajustada ao meu caso.',
+    ...PERGUNTAS.map(([n, rotulo]) => `${rotulo}: ${valor(n)}`),
+    ...($('obs').value.trim() ? [`Observação: ${$('obs').value.trim()}`] : [])].join('\n');
   $('f').addEventListener('submit', e => { e.preventDefault(); enviar.click(); });
   enviar.addEventListener('click', e => {
-    const falta = ['nome', 'precisa', 'meta'].find(i => !$(i).value.trim());
+    const falta = PERGUNTAS.find(([n]) => !valor(n));
     if (falta) {
       e.preventDefault();
-      diz({nome: 'Escreva seu nome.', precisa: 'Escolha o que você precisa.', meta: 'Escolha o que você quer alcançar.'}[falta], true);
-      $(falta).focus();
+      diz(falta[2], true);
+      (falta[0] === 'estado' ? $('estado') : $(falta[0] + '0')).focus();
       return;
     }
     diz('O WhatsApp abre com a mensagem pronta. É só enviar.');
