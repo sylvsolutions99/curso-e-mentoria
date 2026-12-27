@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Curso e Mentoria em Inventário Florestal | Sylv Solutions</title>
 <meta name="description" content="Mentoria e consultoria em inventário florestal e valoração de produtos florestais: do dado de campo ao relatório pronto.">
-<meta name="claude:search" content="Site da Sylv Solutions, de engenharia florestal. Apresenta a mentoria em inventário florestal e valoração de produtos florestais, com formulário de contato, os serviços para empresas, vídeos curtos e a planilha ajustada ao caso de cada pessoa, entregue com a mentoria. Visual verde-escuro com ilustração de floresta e relatório.">
+<meta name="claude:search" content="Site da Sylv Solutions, de engenharia florestal. Apresenta a mentoria em inventário florestal e valoração de produtos florestais, com formulário de contato, os serviços para empresas, vídeos curtos e a planilha ajustada ao caso de cada pessoa, entregue com a mentoria, e o curso em breve. Visual verde-escuro com ilustração de floresta e relatório.">
 <link rel="canonical" href="https://sylvsolutions99.github.io/curso-e-mentoria/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -107,12 +107,17 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:500;font-size:15px;paddi
 .passos li::before{content:counter(p);position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--sol);font-weight:700;font-size:19px;display:grid;place-items:center}
 .passos li:not(:last-child)::after{content:"";position:absolute;left:20px;top:50px;bottom:6px;width:4px;background:var(--linha)}
 .passos li:last-child{padding-bottom:0}.passos h3{padding-top:9px}.passos p{margin-top:6px;color:var(--texto)}
+.traz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,5vw,72px);margin-top:36px}
+.traz h3{padding-bottom:14px;border-bottom:3px solid var(--folha)}.traz dl{margin:0}
+.traz dt{font-weight:600;margin-top:18px}.traz dd{margin:4px 0 0;color:var(--texto)}
+.curso{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(26px,5vw,72px);align-items:center}
+.curso .bt{margin-top:26px}.curso ul{list-style:none;padding:0;margin:0}.curso li{padding:18px 0;border-top:1px solid #b5c9bb;font-weight:500}.curso li:last-child{border-bottom:1px solid #b5c9bb}
 footer{background:var(--fundo);color:#d3e4d8;padding:44px max(5vw,18px)}
 footer .w{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
 footer .marca{color:#fff}footer p{font-size:15px}
 
 @media(max-width:1000px){nav{display:none}.videos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.videos>div{flex:0 0 210px;scroll-snap-align:start}}
-@media(max-width:820px){.topo .w,.duas,.rotas,.serv,.plan{grid-template-columns:minmax(0,1fr)}.topo .fala{padding:44px 0 0}.serv{gap:26px}
+@media(max-width:820px){.topo .w,.duas,.rotas,.serv,.plan,.traz,.curso{grid-template-columns:minmax(0,1fr)}.topo .fala{padding:44px 0 0}.serv{gap:26px}
 .fluxo{grid-template-columns:minmax(0,1fr)}.fluxo li{border-top:0;border-left:4px solid var(--folha);padding:0 0 28px 26px;margin-left:8px}.fluxo li::before{top:2px;left:-12px}.fluxo li:last-child{padding-bottom:0}}
 @media(max-width:820px){.plan figure{max-width:280px}}
 @media(max-width:480px){.topo .bt,form .bt{width:100%}header .w{gap:12px}.marca{font-size:16px;gap:9px}.marca img{width:36px;height:36px}header .bt{padding:8px 13px;font-size:14px}}
@@ -122,7 +127,7 @@ footer .marca{color:#fff}footer p{font-size:15px}
 <body>
 <header><div class="w">
   <a class="marca" href="#inicio"><img src="assets/logo.png" alt=""><span>Sylv Solutions<small>Curso e mentoria</small></span></a>
-  <nav aria-label="Principal"><a href="#mentoria">Mentoria</a><a href="#planilha">Planilha</a><a href="#empresas">Para empresas</a><a href="#videos">Vídeos</a></nav>
+  <nav aria-label="Principal"><a href="#mentoria">Mentoria</a><a href="#planilha">Planilha</a><a href="#curso">Curso</a><a href="#empresas">Para empresas</a><a href="#videos">Vídeos</a></nav>
   <a class="bt" href="https://wa.me/5594991673428?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Sylv%20e%20quero%20saber%20da%20mentoria%20em%20invent%C3%A1rio%20e%20valora%C3%A7%C3%A3o%20florestal." target="_blank" rel="noopener">Quero a mentoria</a>
 </div></header>
 
@@ -168,8 +173,35 @@ footer .marca{color:#fff}footer p{font-size:15px}
     </ol>
     <a class="bt" href="#f">Passar o meu contexto</a>
   </div>
-  <figure><video controls preload="none" playsinline poster="assets/planilha-como-funciona.jpg" src="https://sylvsolutions99.github.io/sylv-videos/reels/planilha-como-funciona.mp4" aria-label="Como a planilha funciona"></video><figcaption>Como a planilha funciona, com dados fictícios</figcaption></figure>
+  <figure><video controls preload="none" playsinline poster="assets/planilha-como-funciona.jpg" src="reels/planilha-como-funciona.mp4" aria-label="Como a planilha funciona"></video><figcaption>Como a planilha funciona, com dados fictícios</figcaption></figure>
 </div></section>
+
+<!-- INÍCIO: o que vem na planilha (apagar até FIM para tirar a seção) -->
+<section class="faixa claro" id="conteudo"><div class="w">
+  <h2>O que vem na planilha</h2>
+  <p class="intro">Os dados de consulta já estão dentro dela. Você preenche o que coletou em campo e os resultados são calculados.</p>
+  <div class="traz">
+    <div>
+      <h3>Dados de consulta</h3>
+      <dl>
+        <dt>Base de espécies</dt><dd>Mais de 2 mil espécies do Reflora, com nome científico, autor, família e origem. Nome vulgar, forma de vida e endemismo aparecem quando há registro.</dd>
+        <dt>Espécies ameaçadas</dt><dd>Lista nacional atual, da Portaria MMA nº 1.783/2026, e a lista do seu estado, quando houver.</dd>
+        <dt>Potencial não madeireiro</dt><dd>Espécies com uso conhecido, a parte utilizada e para que serve.</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>Cálculos e resultados</h3>
+      <dl>
+        <dt>Medidas das árvores</dt><dd>DAP, área basal e volume.</dd>
+        <dt>Composição da floresta</dt><dd>Florística, fitossociologia e diversidade.</dd>
+        <dt>Estrutura</dt><dd>Distribuição por classe de diâmetro.</dd>
+        <dt>Condição das árvores</dt><dd>Qualidade do fuste e sanidade.</dd>
+        <dt>Checagem dos dados</dt><dd>Aponta erros de digitação antes do cálculo.</dd>
+      </dl>
+    </div>
+  </div>
+</div></section>
+<!-- FIM: o que vem na planilha -->
 
 <section class="faixa verde" id="contato"><div class="w duas">
   <div>
@@ -210,14 +242,22 @@ footer .marca{color:#fff}footer p{font-size:15px}
   <h2>Veja como a gente explica</h2>
   <p class="intro">Vídeos curtos sobre inventário florestal. Tem mais no <a href="https://www.instagram.com/sylv_solutions/" target="_blank" rel="noopener">Instagram</a>.</p>
   <div class="videos">
-    <div><video controls preload="none" playsinline poster="assets/inventario-parte1.jpg" src="https://sylvsolutions99.github.io/sylv-videos/reels/inventario-parte1.mp4" aria-label="Quais árvores medir? Parte 1"></video><h3>Quais árvores medir? Parte 1</h3></div>
-    <div><video controls preload="none" playsinline poster="assets/inventario-parte2.jpg" src="https://sylvsolutions99.github.io/sylv-videos/reels/inventario-parte2.mp4" aria-label="Quais árvores medir? Parte 2"></video><h3>Quais árvores medir? Parte 2</h3></div>
-    <div><video controls preload="none" playsinline poster="assets/dap-casos-especiais.jpg" src="https://sylvsolutions99.github.io/sylv-videos/reels/dap-casos-especiais.mp4" aria-label="Onde medir o DAP em árvores difíceis"></video><h3>Onde medir o DAP em árvores difíceis</h3></div>
-    <div><video controls preload="none" playsinline poster="assets/area-basal-dap.jpg" src="https://sylvsolutions99.github.io/sylv-videos/reels/area-basal-dap.mp4" aria-label="Área basal explicada com pizza"></video><h3>Área basal explicada com pizza</h3></div>
-    <div><video controls preload="none" playsinline poster="assets/erro-amostral-raiz-n.jpg" src="https://sylvsolutions99.github.io/sylv-videos/reels/erro-amostral-raiz-n.mp4" aria-label="Erro amostral sem mistério"></video><h3>Erro amostral sem mistério</h3></div>
+    <div><video controls preload="none" playsinline poster="assets/inventario-parte1.jpg" src="reels/inventario-parte1.mp4" aria-label="Quais árvores medir? Parte 1"></video><h3>Quais árvores medir? Parte 1</h3></div>
+    <div><video controls preload="none" playsinline poster="assets/inventario-parte2.jpg" src="reels/inventario-parte2.mp4" aria-label="Quais árvores medir? Parte 2"></video><h3>Quais árvores medir? Parte 2</h3></div>
+    <div><video controls preload="none" playsinline poster="assets/dap-casos-especiais.jpg" src="reels/dap-casos-especiais.mp4" aria-label="Onde medir o DAP em árvores difíceis"></video><h3>Onde medir o DAP em árvores difíceis</h3></div>
+    <div><video controls preload="none" playsinline poster="assets/area-basal-dap.jpg" src="reels/area-basal-dap.mp4" aria-label="Área basal explicada com pizza"></video><h3>Área basal explicada com pizza</h3></div>
+    <div><video controls preload="none" playsinline poster="assets/erro-amostral-raiz-n.jpg" src="reels/erro-amostral-raiz-n.mp4" aria-label="Erro amostral sem mistério"></video><h3>Erro amostral sem mistério</h3></div>
   </div>
 </div></section>
 
+<section class="faixa claro" id="curso"><div class="w curso">
+  <div>
+    <h2>Curso de inventário florestal</h2>
+    <p class="intro"><b>Em breve.</b> Aulas gravadas na ordem da planilha, para acompanhar no seu ritmo.</p>
+    <a class="bt" href="https://wa.me/5594991673428?text=Ol%C3%A1%21%20Quero%20ser%20avisado%20quando%20o%20curso%20de%20invent%C3%A1rio%20florestal%20sair." target="_blank" rel="noopener">Avise-me quando sair</a>
+  </div>
+  <ul><li>Dados de campo e organização das parcelas</li><li>Processamento e análise dos resultados</li><li>Produção do relatório do inventário</li></ul>
+</div></section>
 </main>
 
 <footer><div class="w">
@@ -228,6 +268,20 @@ footer .marca{color:#fff}footer p{font-size:15px}
 
 <script>
 {
+  // Google Analytics: preencher com o código G-... . Vazio = nada é carregado.
+  const GA = '';
+  if (GA) {
+    const g = document.createElement('script');
+    g.async = true; g.src = `https://www.googletagmanager.com/gtag/js?id=${GA}`;
+    document.head.append(g);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', GA);
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href*="wa.me"]');
+      if (a && !e.defaultPrevented) gtag('event', 'clique_whatsapp', {botao: a.textContent.trim(), secao: a.closest('[id]')?.id || 'menu'});
+    });
+  }
   const WHATSAPP = '5594991673428'; // 55 + DDD + número; os botões acima usam o mesmo
   const $ = id => document.getElementById(id);
   const aviso = $('aviso'), enviar = $('enviar');
