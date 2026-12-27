@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedido de orçamento Sylv Solutions</title>
+<meta name="claude:search" content="Formulário de pedido de orçamento da Sylv Solutions para inventário e valoração florestal. A pessoa marca o tipo de estudo, a situação dos dados, a área e o prazo, e o WhatsApp abre com o resumo pronto. Mostra os valores base do processamento de dados e do relatório. Visual verde-escuro e amarelo, com a mensagem montada ao lado.">
+<meta name="description" content="Processamento de dados e relatório de estudo florestal. Veja os valores base e peça o orçamento do seu caso pelo WhatsApp.">
+<link rel="canonical" href="https://sylvsolutions99.github.io/curso-e-mentoria/orcamento/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Orçamento de estudo florestal | Sylv Solutions">
+<meta property="og:description" content="Processamento de dados e relatório de estudo florestal. Veja os valores base e peça o orçamento do seu caso pelo WhatsApp.">
+<meta property="og:url" content="https://sylvsolutions99.github.io/curso-e-mentoria/orcamento/">
+<meta property="og:image" content="https://sylvsolutions99.github.io/curso-e-mentoria/assets/logo.png">
+<meta name="theme-color" content="#1b4332">
+<link rel="icon" href="../assets/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--verde:#1b4332;--folha:#2f7d4f;--sol:#ffc93c;--tinta:#14271d;--texto:#43574b;--claro:#eaf3ec;--borda:#8ba394}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--claro);color:var(--tinta);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1200px;margin:auto}
+header{background:var(--verde);color:#fff;padding:18px max(5vw,18px) 40px}
+.marca{display:inline-flex;align-items:center;gap:12px;font-weight:600;font-size:18px;color:#fff;text-decoration:none}
+.marca img{width:42px;height:42px}
+h1{font-size:clamp(32px,4vw,46px);line-height:1.1;margin-top:30px;text-wrap:balance}
+.precos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:680px;margin:24px 0 20px}
+.precos div{background:#ffffff14;border-radius:12px;padding:18px 20px}
+.precos h2{font-size:17px;line-height:1.3}.precos strong{display:block;font-size:clamp(28px,4vw,40px);line-height:1.25;color:var(--sol);white-space:nowrap}
+header p{font-size:17px;color:#d3e4d8;max-width:56ch}
+main{padding:36px max(5vw,18px) 72px}
+main .w{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+form{background:#fff;border-radius:14px;padding:clamp(20px,3vw,38px);display:grid;gap:32px}
+fieldset{border:0;padding:0}
+legend,.t{font-weight:600;font-size:18px;line-height:1.35;padding:0;margin-bottom:12px}
+.dica{font-size:14px;color:var(--texto);margin:-6px 0 12px}
+.ops{display:flex;flex-wrap:wrap;gap:10px}
+.ops label{position:relative;display:flex;align-items:center;min-height:46px;padding:9px 16px;border:1.5px solid var(--borda);border-radius:8px;font-size:15px;line-height:1.35;cursor:pointer}
+.ops label:hover{background:var(--claro)}
+.ops input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.ops label:has(:checked){background:var(--verde);border-color:var(--verde);color:#fff}
+.ops label:has(:focus-visible){outline:3px solid var(--sol);outline-offset:2px}
+.dois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.campo{display:grid;gap:6px;font-weight:500;font-size:15px;align-content:start}
+.campo input,.campo textarea{width:100%;font:16px/1.4 Poppins,system-ui,sans-serif;color:var(--tinta);background:#fff;border:1.5px solid var(--borda);border-radius:8px;padding:12px 14px;min-height:50px}
+.campo textarea{min-height:90px;resize:vertical}
+.campo :focus-visible{outline:3px solid var(--folha);outline-offset:1px}
+[hidden]{display:none!important}
+aside{position:sticky;top:20px;background:var(--verde);color:#fff;border-radius:14px;padding:26px}
+aside h2{font-size:20px;line-height:1.3}
+#msg{margin:16px 0 20px;background:#dff5d8;color:var(--tinta);border-radius:12px 12px 12px 2px;padding:14px 16px;font-size:14.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.bt{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:8px;background:var(--sol);color:var(--tinta);font-weight:600;text-decoration:none}
+.bt:hover{background:#ffd866}.bt:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#aviso{margin-top:12px;font-size:14px;color:#d3e4d8}#aviso.erro{color:#ffd866;font-weight:600}
+@media(max-width:900px){main .w{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+@media(max-width:520px){.precos{gap:10px}.precos div{padding:14px}.precos p{font-size:14px;line-height:1.4}.precos h2{font-size:15px}.dois{grid-template-columns:minmax(0,1fr)}.ops label{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <a class="marca" href="https://sylvsolutions99.github.io/curso-e-mentoria/"><img src="../assets/logo.png" alt="">Sylv Solutions</a>
+  <h1>Orçamento de estudo florestal</h1>
+  <div class="precos">
+    <div><h2>Processamento dos dados</h2><strong>R$ 1.500</strong><p>Da planilha de campo aos resultados calculados</p></div>
+    <div><h2>Relatório</h2><strong>R$ 1.500</strong><p>Texto técnico, tabelas e anexos</p></div>
+  </div>
+  <p>São valores base, e você pode pedir só um dos dois. Cada valor pode aumentar ou diminuir conforme a complexidade e o tamanho do relatório. Responda abaixo para receber o valor do seu caso.</p>
+</div></header>
+<main><div class="w">
+<form id="f" novalidate>
+  <fieldset id="g-servico"><legend>O que você precisa?</legend><p class="dica">Pode marcar os dois.</p><div class="ops">
+    <label><input type="checkbox" id="s1" name="servico" value="Processamento dos dados">Processamento dos dados</label>
+    <label><input type="checkbox" id="s2" name="servico" value="Relatório">Relatório</label>
+    <label><input type="checkbox" id="s3" name="servico" value="Não sei, preciso de orientação">Não sei, preciso de orientação</label>
+  </div></fieldset>
+  <fieldset id="g-estudo"><legend>Para qual estudo?</legend><p class="dica">Pode marcar mais de um.</p><div class="ops">
+    <label><input type="checkbox" id="e1" name="estudo" value="Inventário florestal">Inventário florestal</label>
+    <label><input type="checkbox" id="e2" name="estudo" value="Valoração de produtos florestais (PFM e PFNM)">Valoração de produtos florestais (PFM e PFNM)</label>
+    <label><input type="checkbox" id="e3" name="estudo" value="Planilha para o SINAFLOR">Planilha para o SINAFLOR</label>
+    <label><input type="checkbox" id="e4" name="estudo" value="Outro ou não sei">Outro ou não sei</label>
+  </div></fieldset>
+  <fieldset id="g-fim"><legend>Para que é o estudo?</legend><div class="ops">
+    <label><input type="radio" id="f1" name="fim" value="Supressão de vegetação">Supressão de vegetação</label>
+    <label><input type="radio" id="f2" name="fim" value="Licenciamento ambiental">Licenciamento ambiental</label>
+    <label><input type="radio" id="f3" name="fim" value="Manejo florestal">Manejo florestal</label>
+    <label><input type="radio" id="f4" name="fim" value="Trabalho acadêmico">Trabalho acadêmico</label>
+    <label><input type="radio" id="f5" name="fim" value="Outro ou não sei">Outro ou não sei</label>
+  </div></fieldset>
+  <fieldset id="g-dados"><legend>Como estão os dados de campo?</legend><div class="ops">
+    <label><input type="radio" id="d1" name="dados" value="Coletados e digitados em planilha">Coletados e digitados em planilha</label>
+    <label><input type="radio" id="d2" name="dados" value="Coletados, ainda em ficha de campo">Coletados, ainda em ficha de campo</label>
+    <label><input type="radio" id="d3" name="dados" value="Ainda não foram coletados">Ainda não foram coletados</label>
+  </div></fieldset>
+  <div id="coletado" hidden style="display:grid;gap:18px">
+    <fieldset><legend>Como foi o levantamento?</legend><div class="ops">
+      <label><input type="radio" id="l1" name="lev" value="Parcelas">Parcelas (amostragem)</label>
+      <label><input type="radio" id="l2" name="lev" value="Censo">Censo (todas as árvores)</label>
+      <label><input type="radio" id="l3" name="lev" value="Parcelas e censo">Os dois</label>
+      <label><input type="radio" id="l4" name="lev" value="Não sei">Não sei</label>
+    </div></fieldset>
+    <div class="dois">
+      <label class="campo" for="parc" id="c-parc">Número de parcelas<input id="parc" inputmode="numeric" maxlength="12"></label>
+      <label class="campo" for="arv">Número de árvores medidas<input id="arv" inputmode="numeric" maxlength="12" placeholder="Aproximado"></label>
+    </div>
+  </div>
+  <fieldset><legend>Qual é a vegetação?</legend><p class="dica">Pode marcar mais de uma.</p><div class="ops">
+    <label><input type="checkbox" id="v1" name="veg" value="Floresta">Floresta</label>
+    <label><input type="checkbox" id="v2" name="veg" value="Savana, cerrado ou campo rupestre">Savana, cerrado ou campo rupestre</label>
+    <label><input type="checkbox" id="v3" name="veg" value="Árvores isoladas">Árvores isoladas</label>
+    <label><input type="checkbox" id="v4" name="veg" value="Plantio florestal">Plantio florestal</label>
+    <label><input type="checkbox" id="v5" name="veg" value="Não sei">Não sei</label>
+  </div></fieldset>
+  <div class="dois">
+    <label class="campo" for="area">Área em hectares<input id="area" inputmode="decimal" maxlength="20" placeholder="Aproximada"></label>
+    <label class="campo" for="local">Município e estado<input id="local" maxlength="80"></label>
+  </div>
+  <fieldset id="g-prazo"><legend>Para quando você precisa?</legend><div class="ops">
+    <label><input type="radio" id="p1" name="prazo" value="Até 15 dias">Até 15 dias</label>
+    <label><input type="radio" id="p2" name="prazo" value="Em até 30 dias">Em até 30 dias</label>
+    <label><input type="radio" id="p3" name="prazo" value="Mais de 30 dias">Mais de 30 dias</label>
+    <label><input type="radio" id="p4" name="prazo" value="Sem data definida">Sem data definida</label>
+  </div></fieldset>
+  <div class="dois">
+    <label class="campo" for="nome">Seu nome<input id="nome" autocomplete="name" maxlength="80"></label>
+    <label class="campo" for="emp">Empresa (opcional)<input id="emp" autocomplete="organization" maxlength="80"></label>
+  </div>
+  <label class="campo" for="obs">Quer contar mais alguma coisa? (opcional)<textarea id="obs" maxlength="500"></textarea></label>
+</form>
+<aside>
+  <h2>Sua mensagem</h2>
+  <div id="msg"></div>
+  <a class="bt" id="enviar" href="https://wa.me/5594991673428" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+  <p id="aviso" role="status">Se puder, mande também a planilha ou o termo de referência na conversa.</p>
+</aside>
+</div></main>
+<script>
+{
+  const WHATSAPP = '5594991673428';
+  const $ = id => document.getElementById(id);
+  const val = id => $(id).value.trim();
+  const marcados = n => [...document.querySelectorAll(`input[name=${n}]:checked`)].map(e => e.value);
+  const coletado = () => marcados('dados')[0]?.startsWith('Coletados');
+
+  const texto = () => {
+    const lev = marcados('lev')[0], linhas = [
+      ['Nome', [val('nome'), val('emp')].filter(Boolean).join(', ')],
+      ['Preciso de', marcados('servico').join('; ')],
+      ['Estudo', marcados('estudo').join('; ')],
+      ['Finalidade', marcados('fim')[0]],
+      ['Dados de campo', marcados('dados')[0]],
+      ['Levantamento', coletado() && lev],
+      ['Parcelas', coletado() && lev !== 'Censo' && val('parc')],
+      ['Árvores medidas', coletado() && val('arv')],
+      ['Vegetação', marcados('veg').join('; ')],
+      ['Área', val('area') && val('area').replace(/\s*(ha|hectares?)\.?$/i, '') + ' ha'],
+      ['Local', val('local')],
+      ['Prazo', marcados('prazo')[0]],
+      ['Observação', val('obs')]
+    ];
+    return 'Olá! Quero um orçamento.\n' + linhas.filter(l => l[1]).map(l => `${l[0]}: ${l[1]}`).join('\n');
+  };
+  const atualiza = () => {
+    $('coletado').hidden = !coletado();
+    $('c-parc').hidden = marcados('lev')[0] === 'Censo';
+    $('msg').textContent = texto();
+    $('enviar').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto())}`;
+  };
+  const ajuda = $('aviso').textContent;
+  $('f').addEventListener('input', () => { atualiza(); $('aviso').className = ''; $('aviso').textContent = ajuda; });
+  $('f').addEventListener('submit', e => e.preventDefault());
+  $('enviar').addEventListener('click', e => {
+    const falta = [
+      [!marcados('servico').length, 's1', 'Marque o que você precisa.'],
+      [!marcados('estudo').length, 'e1', 'Marque o tipo de estudo.'],
+      [!marcados('fim').length, 'f1', 'Marque para que é o estudo.'],
+      [!marcados('dados').length, 'd1', 'Marque como estão os dados de campo.'],
+      [!marcados('prazo').length, 'p1', 'Marque o prazo.'],
+      [!val('nome'), 'nome', 'Escreva seu nome.']
+    ].find(x => x[0]);
+    $('aviso').className = falta ? 'erro' : '';
+    $('aviso').textContent = falta ? falta[2] : 'O WhatsApp abre com a mensagem pronta. É só enviar.';
+    if (falta) { e.preventDefault(); $(falta[1]).focus(); $(falta[1]).closest('fieldset,.campo').scrollIntoView({block: 'center'}); }
+  });
+  atualiza();
+}
+</script>
+</body>
+</html>
