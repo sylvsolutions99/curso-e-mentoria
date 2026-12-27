@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pedido de orçamento Sylv Solutions</title>
-<meta name="claude:search" content="Formulário de pedido de orçamento da Sylv Solutions para inventário e valoração florestal. A pessoa marca o tipo de estudo, os dados, as parcelas, a área, o município e a data, e o WhatsApp abre com o resumo pronto. Mostra os valores base do processamento e do relatório de cada estudo e do pacote completo. Visual verde-escuro e amarelo, com a mensagem montada ao lado.">
+<meta name="claude:search" content="Formulário de pedido de orçamento da Sylv Solutions para inventário e valoração florestal. A pessoa marca o tipo de estudo, os dados, as parcelas, a área, o município e a data, e o WhatsApp abre com o resumo pronto. No final, pode pedir uma ligação com dia e horário. Mostra os valores base do processamento e do relatório de cada estudo e do estudo completo. Visual verde-escuro e amarelo, com a mensagem montada ao lado.">
 <meta name="description" content="Processamento de dados e relatório de inventário e valoração florestal. Valores base e pedido de orçamento.">
 <link rel="canonical" href="https://sylvsolutions99.github.io/curso-e-mentoria/orcamento/">
 <meta property="og:type" content="website">
@@ -36,7 +36,7 @@ h1{font-size:clamp(32px,4vw,46px);line-height:1.1;margin-top:30px;text-wrap:bala
 .precos strong{display:block;font-size:34px;line-height:1.3;white-space:nowrap}
 header p{font-size:17px;color:#d3e4d8;max-width:56ch}
 main{padding:36px max(5vw,18px) 72px}
-main .w{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+#grade{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
 form{background:#fff;border-radius:14px;padding:clamp(20px,3vw,38px);display:grid;gap:32px}
 fieldset{border:0;padding:0}
 legend,.t{font-weight:600;font-size:18px;line-height:1.35;padding:0;margin-bottom:12px}
@@ -61,8 +61,12 @@ aside h2{font-size:20px;line-height:1.3}
 .bt{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:8px;background:var(--sol);color:var(--tinta);font-weight:600;text-decoration:none}
 .bt:hover{background:#ffd866}.bt:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #aviso{margin-top:12px;font-size:14px;color:#d3e4d8}#aviso.erro{color:#ffd866;font-weight:600}
-@media(max-width:900px){.precos{grid-template-columns:minmax(0,1fr);gap:10px}main .w{grid-template-columns:minmax(0,1fr)}aside{position:static}}
-@media(max-width:520px){.dois{grid-template-columns:minmax(0,1fr)}.ops label{flex:1 1 100%}}
+#ligacao{margin-top:28px;gap:26px;scroll-margin-top:20px}
+#ligacao h2{font-size:26px;line-height:1.25}#ligacao h2+p{margin-top:6px;color:var(--texto)}
+#ligacao .bt{max-width:340px;background:var(--verde);color:#fff}#ligacao .bt:hover{background:var(--folha)}#ligacao .bt:focus-visible{outline-color:var(--folha)}
+#aviso2{margin-top:12px;font-size:14px;color:var(--texto)}#aviso2.erro{color:#a3260f;font-weight:600}
+@media(max-width:900px){.precos{grid-template-columns:minmax(0,1fr);gap:10px}#grade{grid-template-columns:minmax(0,1fr)}aside{position:static}}
+@media(max-width:520px){.dois{grid-template-columns:minmax(0,1fr)}.ops label{flex:1 1 100%}#ligacao .ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#ligacao .bt{max-width:none}}
 </style>
 </head>
 <body>
@@ -72,18 +76,18 @@ aside h2{font-size:20px;line-height:1.3}
   <div class="precos">
     <div><h2>Inventário florestal</h2><dl><dt>Processamento</dt><dd>R$ 2.000</dd><dt>Relatório</dt><dd>R$ 2.000</dd></dl></div>
     <div><h2>Valoração de produtos florestais</h2><dl><dt>Processamento</dt><dd>R$ 1.500</dd><dt>Relatório</dt><dd>R$ 1.500</dd></dl></div>
-    <div class="tudo"><h2>Pacote completo</h2><strong>R$ 6.000</strong><p>Inventário e valoração, com processamento e relatório</p></div>
+    <div class="tudo"><h2>Estudo completo</h2><strong>R$ 6.000</strong><p>Processamento e relatório do inventário + processamento e relatório da valoração</p></div>
   </div>
   <p>Valores base. Podem aumentar ou diminuir conforme a complexidade e o tamanho do relatório. Marque abaixo o que você precisa.</p>
 </div></header>
-<main><div class="w">
+<main><div class="w" id="grade">
 <form id="f" novalidate>
   <fieldset id="g-servico"><legend>O que você precisa?</legend><p class="dica">Pode marcar mais de um.</p><div class="ops">
     <label><input type="checkbox" id="s1" name="servico" value="Processamento de inventário florestal">Processamento de inventário florestal</label>
     <label><input type="checkbox" id="s2" name="servico" value="Relatório de inventário florestal">Relatório de inventário florestal</label>
     <label><input type="checkbox" id="s3" name="servico" value="Processamento de valoração de produtos florestais">Processamento de valoração de produtos florestais</label>
     <label><input type="checkbox" id="s4" name="servico" value="Relatório de valoração de produtos florestais">Relatório de valoração de produtos florestais</label>
-    <label><input type="checkbox" id="tudo">Pacote completo, com os quatro serviços</label>
+    <label><input type="checkbox" id="tudo">Estudo completo (processamento e relatório do inventário e da valoração)</label>
     <label><input type="checkbox" id="s5" name="servico" value="Planilha para o SINAFLOR">Planilha para o SINAFLOR</label>
     <label><input type="checkbox" id="s6" name="servico" value="Não sei, preciso de orientação">Não sei, preciso de orientação</label>
   </div></fieldset>
@@ -139,7 +143,19 @@ aside h2{font-size:20px;line-height:1.3}
   <a class="bt" id="enviar" href="https://wa.me/5594991673428" target="_blank" rel="noopener">Pedir orçamento</a>
   <p id="aviso" role="status">O pedido abre pronto no WhatsApp.</p>
 </aside>
-</div></main>
+</div>
+<form class="w" id="ligacao" novalidate>
+  <div><h2>Prefere conversar por ligação?</h2><p>Escolha o dia e o horário e fale direto com o engenheiro.</p></div>
+  <fieldset><legend>Melhor dia</legend><div class="ops" id="dias"></div></fieldset>
+  <fieldset><legend>Melhor horário</legend><div class="ops">
+      <label><input type="radio" id="h1" name="hora" value="Manhã">Manhã</label>
+      <label><input type="radio" id="h2" name="hora" value="Tarde">Tarde</label>
+      <label><input type="radio" id="h3" name="hora" value="Qualquer horário">Qualquer horário</label>
+    </div></fieldset>
+  <div class="pede"><a class="bt" id="ligar" href="https://wa.me/5594991673428" target="_blank" rel="noopener">Pedir ligação</a>
+  <p id="aviso2" role="status">O pedido abre pronto no WhatsApp.</p></div>
+</form>
+</main>
 <script>
 {
   const WHATSAPP = '5594991673428';
@@ -153,7 +169,7 @@ aside h2{font-size:20px;line-height:1.3}
   const completo = () => ids.every(i => $(i).checked);
   const servicos = () => {
     const m = marcados('servico');
-    return (completo() ? ['Pacote completo de inventário e valoração, com processamento e relatório', ...m.slice(4)] : m).join('; ');
+    return (completo() ? ['Estudo completo (processamento e relatório do inventário e da valoração)', ...m.slice(4)] : m).join('; ');
   };
   const base = () => {
     const soma = completo() ? PACOTE : ids.reduce((t, i) => t + ($(i).checked ? PRECOS[i] : 0), 0);
@@ -219,6 +235,29 @@ aside h2{font-size:20px;line-height:1.3}
     $('aviso').className = falta ? 'erro' : '';
     $('aviso').textContent = falta ? falta[2] : 'O pedido abre pronto no WhatsApp.';
     if (falta) { e.preventDefault(); $(falta[1]).focus(); $(falta[1]).closest('fieldset,.campo').scrollIntoView({block: 'center'}); }
+  });
+
+  // Ligação: próximos cinco dias úteis, sem os feriados nacionais de data fixa
+  const FERIADOS = ['01/01', '21/04', '01/05', '07/09', '12/10', '02/11', '15/11', '20/11', '25/12'];
+  const dias = ['O quanto antes'];
+  for (const d = new Date(hoje); dias.length < 6;) {
+    d.setDate(d.getDate() + 1);
+    const dm = d.toLocaleDateString('pt-BR', {day: '2-digit', month: '2-digit'});
+    if (d.getDay() % 6 && !FERIADOS.includes(dm)) dias.push(d.toLocaleDateString('pt-BR', {weekday: 'long'}).replace('-feira', '').replace(/^./, c => c.toUpperCase()) + ', ' + dm);
+  }
+  $('dias').innerHTML = dias.map((d, i) => `<label><input type="radio" id="dia${i}" name="dia" value="${d}">${d}</label>`).join('');
+  $('ligacao').addEventListener('submit', e => e.preventDefault());
+  $('ligacao').addEventListener('input', () => { $('aviso2').className = ''; $('aviso2').textContent = 'O pedido abre pronto no WhatsApp.'; });
+  $('ligar').addEventListener('click', e => {
+    const dia = marcados('dia')[0], hora = marcados('hora')[0];
+    if (!dia || !hora) {
+      e.preventDefault();
+      $('aviso2').className = 'erro';
+      $('aviso2').textContent = dia ? 'Marque o melhor horário.' : 'Marque o melhor dia.';
+      $(dia ? 'h1' : 'dia0').focus();
+      return;
+    }
+    $('ligar').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá! Quero conversar por ligação sobre um orçamento.\nMelhor dia: ${dia}\nHorário: ${hora}`)}`;
   });
   atualiza();
 }
