@@ -86,12 +86,23 @@ details p{padding:0 0 18px;color:#d3e4d8}
 .plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(30px,6vw,88px);align-items:center}
 .plan video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#0b1c14}
 .plan figure{margin:0}.plan figcaption{margin-top:10px;font-size:14px;color:var(--texto)}
-.traz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,5vw,72px);margin-top:36px}
-.traz h3{padding-bottom:14px;border-bottom:3px solid var(--folha)}.traz dl{margin:0}
-.traz dt{font-weight:600;margin-top:18px}.traz dd{margin:4px 0 0;color:var(--texto)}
 .selo{display:inline-block;background:var(--sol);font-weight:600;font-size:15px;padding:5px 14px;border-radius:6px;margin-bottom:16px}
-.temas{list-style:none;padding:0;margin:36px 0 0;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 32px}
-.temas li{counter-increment:s;border-top:3px solid var(--folha);padding-top:16px}.temas h3{font-size:18px}.temas h3::before{content:counter(s) ". ";color:var(--folha)}.temas p{margin-top:6px;color:var(--texto);font-size:15px}
+.temas{margin-top:34px;border-top:1px solid #a9c2b1}
+.temas details,.temas details:first-of-type{border:0;border-bottom:1px solid #a9c2b1;margin:0}
+.temas summary{display:grid;grid-template-columns:34px minmax(0,270px) minmax(0,1fr) 28px;gap:4px 10px;align-items:center;padding:18px 0;list-style:none}
+.temas summary::-webkit-details-marker{display:none}
+.temas summary b{color:var(--folha);font-size:20px}.temas summary span{font-weight:400;color:var(--texto)}
+.temas summary::after{content:"";width:22px;height:22px;justify-self:end;background:linear-gradient(var(--verde),var(--verde)) center/100% 3px no-repeat,linear-gradient(var(--verde),var(--verde)) center/3px 100% no-repeat}
+.temas details[open] summary::after{background-size:100% 3px,0 0}
+.temas summary:hover h3{text-decoration:underline;text-underline-offset:5px}
+.dentro{background:#fff;border-radius:12px;padding:26px 28px;margin:2px 0 24px}
+.temas .dentro p{padding:0;margin-bottom:14px;color:var(--texto)}
+.dentro ul{margin:0;padding-left:20px}.dentro li{margin:0;padding:4px 0}.dentro li::marker{color:var(--folha)}
+.dentro>ul{columns:2;column-gap:48px}.dentro>ul li{break-inside:avoid}
+.abas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 36px}
+.abas h4{font-size:17px;padding-bottom:8px;border-bottom:3px solid var(--folha)}.abas dl{margin:0}
+.abas dt{font-weight:600;font-size:15px;margin-top:12px}.abas dd{margin:2px 0 0;font-size:15px;color:var(--texto)}
+.sumario{margin:0;padding-left:24px;columns:2;column-gap:48px;font-weight:600}.sumario>li{break-inside:avoid;margin:0 0 14px}.sumario ul{font-weight:400;color:var(--texto)}.sumario ul li{padding:2px 0}
 .lista{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin:44px 0 30px}
 .lista>div{background:#fff;border-radius:12px;padding:28px}.lista>div:last-child{background:var(--verde);color:#fff}.lista>div:last-child p{margin-top:12px;color:#d3e4d8}
 .lista ul{list-style:none;padding:0;margin:12px 0 0}.lista li{padding:10px 0;border-top:1px solid var(--linha)}
@@ -102,10 +113,10 @@ footer .w{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-c
 footer .marca{color:#fff}footer p{font-size:15px}
 
 @media(max-width:1000px){nav{display:none}.videos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.videos>div{flex:0 0 210px;scroll-snap-align:start}}
-@media(max-width:820px){.topo .w,.duas,.lista,.serv,.plan,.traz{grid-template-columns:minmax(0,1fr)}.topo .fala{padding:44px 0 0}.serv{gap:26px}
+@media(max-width:820px){.topo .w,.duas,.lista,.serv,.plan{grid-template-columns:minmax(0,1fr)}.topo .fala{padding:44px 0 0}.serv{gap:26px}
 .fluxo{grid-template-columns:minmax(0,1fr)}.fluxo li{border-top:0;border-left:4px solid var(--folha);padding:0 0 28px 26px;margin-left:8px}.fluxo li::before{top:2px;left:-12px}.fluxo li:last-child{padding-bottom:0}}
-@media(max-width:1000px){.temas{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.temas{grid-template-columns:minmax(0,1fr);gap:22px}}
+@media(max-width:1000px){.abas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.abas{grid-template-columns:minmax(0,1fr)}.dentro>ul,.sumario{columns:1}.dentro{padding:20px 18px}.temas summary{grid-template-columns:30px minmax(0,1fr) 24px;padding:16px 0}.temas summary span{grid-column:2;grid-row:2;font-size:15px}.temas summary::after{grid-column:3;grid-row:1}}
 @media(max-width:820px){.plan figure{max-width:280px}}
 @media(max-width:480px){.topo .bt{width:100%}header .w{gap:12px}.marca{font-size:16px;gap:9px}.marca img{width:36px;height:36px}header .bt{padding:8px 13px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -132,16 +143,16 @@ footer .marca{color:#fff}footer p{font-size:15px}
   <p class="selo">Em breve</p>
   <h2>Curso de inventário florestal</h2>
   <p class="intro">Você aprende a conferir os dados, calcular, interpretar os resultados e montar o relatório, com a planilha que usamos no trabalho.</p>
-  <ol class="temas">
-    <li><h3>O inventário</h3><p>O que é, quando é pedido e o que muda entre censo e parcelas.</p></li>
-    <li><h3>Dados de campo</h3><p>Parcelas, níveis de inclusão, CAP, alturas e espécies.</p></li>
-    <li><h3>A planilha</h3><p>Como preencher e ajustar os parâmetros do estudo.</p></li>
-    <li><h3>Conferência</h3><p>Achar e corrigir erros antes de calcular.</p></li>
-    <li><h3>Volume e erro amostral</h3><p>Área basal, volume e a precisão da amostragem.</p></li>
-    <li><h3>Análise da floresta</h3><p>Florística, fitossociologia, diversidade e estrutura.</p></li>
-    <li><h3>Espécies ameaçadas</h3><p>Como consultar as listas e apresentar o resultado.</p></li>
-    <li><h3>Relatório</h3><p>O que escrever em cada parte e como ler os resultados.</p></li>
-  </ol>
+  <div class="temas">
+    <details><summary><b>1. </b><h3>O inventário</h3><span>O que é, quando é pedido e o que muda entre censo e parcelas.</span></summary><div class="dentro"><ul><li>O que é e para que serve</li><li>Quando o órgão ambiental pede</li><li>Censo e amostragem por parcelas</li><li>Termo de referência: como ler o que o órgão exige</li><li>Responsabilidade técnica e ART</li></ul></div></details>
+    <details><summary><b>2. </b><h3>Dados de campo</h3><span>Parcelas, níveis de inclusão, CAP, alturas e espécies.</span></summary><div class="dentro"><ul><li>Parcelas e subparcelas</li><li>Níveis de inclusão, da regeneração às árvores</li><li>CAP e DAP, com os casos difíceis</li><li>Altura total e altura comercial</li><li>Identificação das espécies</li><li>Qualidade do fuste e sanidade</li></ul></div></details>
+    <details id="tema-planilha"><summary><b>3. </b><h3>A planilha</h3><span>Como preencher, ajustar os parâmetros e usar cada aba.</span></summary><div class="dentro"><p>O que você encontra em cada aba:</p><div class="abas"><div><h4>Entrada dos dados</h4><dl><dt>Início</dt><dd>Parâmetros do estudo, perfil de níveis (SEMAS ou ICMBio) e checagem dos dados.</dd><dt>Dados básicos</dt><dd>Onde entram os dados de campo.</dd><dt>Dados de processamento</dt><dd>DAP, área basal, volume e classes de cada árvore, já calculados.</dd></dl></div><div><h4>Volume e amostragem</h4><dl><dt>Volume</dt><dd>Volume por espécie, por parcela e por hectare.</dd><dt>Erro amostral</dt><dd>Estatística da amostragem e número de parcelas necessárias.</dd><dt>Erro estratificado</dt><dd>O mesmo cálculo para áreas divididas em estratos.</dd></dl></div><div><h4>Análise da floresta</h4><dl><dt>Florística</dt><dd>Famílias, espécies e formas de vida.</dd><dt>Curva de espécies</dt><dd>Riqueza observada e estimada.</dd><dt>Diversidade</dt><dd>Índices de diversidade e de equabilidade.</dd><dt>Fitossociologia</dt><dd>Densidade, dominância, frequência e valor de importância.</dd><dt>Estrutura</dt><dd>Distribuição por classe de diâmetro e de altura.</dd><dt>Sanidade e fuste</dt><dd>Condição das árvores e qualidade do fuste.</dd></dl></div><div><h4>Regeneração</h4><dl><dt>Fitossociologia da regeneração</dt><dd>Densidade, frequência e classes de tamanho.</dd><dt>Regeneração por espécie</dt><dd>Participação de cada espécie, com as dominantes em destaque.</dd><dt>Cobertura</dt><dd>Taxa de cobertura por forma de vida.</dd><dt>Anexo</dt><dd>Tabela da regeneração pronta para o relatório.</dd></dl></div><div><h4>Espécies de interesse</h4><dl><dt>Ameaçadas</dt><dd>As suas espécies cruzadas com a lista nacional e a do Pará.</dd><dt>Potencial extrativista</dt><dd>Classe de uso, parte utilizada e uso popular.</dd></dl></div><div><h4>Dados de consulta</h4><dl><dt>Base de espécies</dt><dd>Mais de 2 mil espécies do Reflora, com nome científico, autor, família e origem. Nome vulgar, forma de vida e endemismo aparecem quando há registro.</dd><dt>Listas de ameaçadas</dt><dd>Portaria MMA nº 1.783/2026 e lista estadual do Pará.</dd><dt>Potencial não madeireiro</dt><dd>Espécies com uso conhecido.</dd></dl></div></div></div></details>
+    <details><summary><b>4. </b><h3>Conferência</h3><span>Achar e corrigir erros antes de calcular.</span></summary><div class="dentro"><p>Os erros que a planilha aponta antes do cálculo, e como corrigir cada um:</p><ul><li>Espécie que não está na lista</li><li>Nível de inclusão inválido</li><li>Árvore sem CAP</li><li>Altura comercial maior que a total</li><li>DAP fora da faixa do nível</li><li>Volume muito diferente dos demais</li></ul></div></details>
+    <details><summary><b>5. </b><h3>Volume e erro amostral</h3><span>Área basal, volume e a precisão da amostragem.</span></summary><div class="dentro"><ul><li>DAP e área basal</li><li>Equação de volume: como escolher e citar</li><li>Volume por espécie e por hectare</li><li>Média, variância e coeficiente de variação</li><li>Erro amostral e intervalo de confiança</li><li>Quantas parcelas faltam para o erro admissível</li><li>Amostragem estratificada</li></ul></div></details>
+    <details><summary><b>6. </b><h3>Análise da floresta</h3><span>Florística, fitossociologia, diversidade e estrutura.</span></summary><div class="dentro"><ul><li>Florística: famílias, espécies e formas de vida</li><li>Curva de espécies e esforço amostral</li><li>Diversidade: Shannon e Pielou</li><li>Fitossociologia: densidade, dominância, frequência e valor de importância</li><li>Classes de diâmetro e de altura</li><li>Regeneração</li></ul></div></details>
+    <details><summary><b>7. </b><h3>Espécies ameaçadas</h3><span>Como consultar as listas e apresentar o resultado.</span></summary><div class="dentro"><ul><li>Lista nacional: Portaria MMA nº 1.783/2026</li><li>Lista estadual: o exemplo do Pará</li><li>Categorias de ameaça</li><li>Como apresentar o resultado no relatório</li><li>Espécies com potencial não madeireiro</li></ul></div></details>
+    <details id="tema-relatorio"><summary><b>8. </b><h3>Relatório</h3><span>O que escrever em cada parte e como ler os resultados.</span></summary><div class="dentro"><p>Um sumário geral. As seções mudam conforme o termo de referência do estudo.</p><ol class="sumario"><li>Introdução</li><li>Caracterização da área de estudo<ul><li>Localização e acessos</li><li>Contexto ambiental</li><li>Unidades de conservação</li></ul></li><li>Metodologia<ul><li>Uso do solo</li><li>Unidades amostrais e procedimento de amostragem</li><li>Identificação das espécies</li><li>Análise dos dados e estimativa de volume</li></ul></li><li>Resultados<ul><li>Uso do solo e cobertura vegetal</li><li>Áreas de preservação permanente</li><li>Florística e diversidade</li><li>Estatística da amostragem</li><li>Fitossociologia e estrutura</li><li>Volume</li><li>Regeneração</li><li>Espécies ameaçadas</li></ul></li><li>Diagnóstico conclusivo</li><li>Referências bibliográficas</li></ol></div></details>
+  </div>
   <div class="lista">
     <div>
       <h3>Para quem é</h3>
@@ -162,28 +173,9 @@ footer .marca{color:#fff}footer p{font-size:15px}
       <h2>A planilha das aulas</h2>
       <p class="intro">Os dados de consulta já estão dentro dela. Você preenche o que coletou em campo, e os resultados são calculados.</p>
       <p class="intro">Ela não é vendida separada: você recebe a planilha e aprende a usar.</p>
+      <a class="bt v solto" href="#tema-planilha">Ver o que tem em cada aba</a>
     </div>
     <figure><video controls preload="none" playsinline poster="assets/planilha-como-funciona.jpg" src="reels/planilha-como-funciona.mp4" aria-label="Como a planilha funciona"></video><figcaption>Como a planilha funciona, com dados fictícios</figcaption></figure>
-  </div>
-  <div class="traz">
-    <div>
-      <h3>Dados de consulta</h3>
-      <dl>
-        <dt>Base de espécies</dt><dd>Mais de 2 mil espécies do Reflora, com nome científico, autor, família e origem. Nome vulgar, forma de vida e endemismo aparecem quando há registro.</dd>
-        <dt>Espécies ameaçadas</dt><dd>Lista nacional atual, da Portaria MMA nº 1.783/2026, e a lista estadual do Pará.</dd>
-        <dt>Potencial não madeireiro</dt><dd>Espécies com uso conhecido, a parte utilizada e para que serve.</dd>
-      </dl>
-    </div>
-    <div>
-      <h3>Cálculos e resultados</h3>
-      <dl>
-        <dt>Medidas das árvores</dt><dd>DAP, área basal e volume.</dd>
-        <dt>Composição da floresta</dt><dd>Florística, fitossociologia e diversidade.</dd>
-        <dt>Estrutura</dt><dd>Distribuição por classe de diâmetro.</dd>
-        <dt>Condição das árvores</dt><dd>Qualidade do fuste e sanidade.</dd>
-        <dt>Checagem dos dados</dt><dd>Aponta erros de digitação antes do cálculo.</dd>
-      </dl>
-    </div>
   </div>
 </div></section>
 
@@ -259,6 +251,9 @@ footer .marca{color:#fff}footer p{font-size:15px}
       if (a && !e.defaultPrevented) gtag('event', 'clique_whatsapp', {botao: a.textContent.trim(), secao: a.closest('[id]')?.id || 'menu'});
     });
   }
+  const abrir = () => { const d = location.hash && document.getElementById(location.hash.slice(1)); if (d?.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } };
+  addEventListener('hashchange', abrir); abrir();
+  document.querySelectorAll('a[href^="#tema-"]').forEach(a => a.addEventListener('click', () => { if (location.hash === a.hash) setTimeout(abrir); }));
 }
 </script>
 </body>
