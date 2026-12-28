@@ -1,4 +1,4 @@
-# Curso e Mentoria | Sylv Solutions
+# Curso e Mentoria | Sylv Florestal
 Site em https://sylvsolutions99.github.io/curso-e-mentoria/ . Página de orçamento em `orcamento/`.
 
 Trocar para domínio próprio (o endereço só aparece nas tags canonical e og):
