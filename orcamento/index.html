@@ -79,7 +79,7 @@ aside h2{font-size:23px;line-height:1.3}
   <div class="precos">
     <div><h2>Inventário florestal</h2><dl><dt>Processamento</dt><dd>R$ 1.500</dd><dt>Relatório</dt><dd>R$ 1.500</dd></dl></div>
     <div><h2>Valoração de produtos florestais</h2><dl><dt>Processamento</dt><dd>R$ 1.500</dd><dt>Relatório</dt><dd>R$ 1.500</dd></dl></div>
-    <div class="tudo"><h2>Estudo completo</h2><strong>R$ 6.000</strong><p>Processamento e relatório do inventário + processamento e relatório da valoração</p></div>
+    <div class="tudo"><h2>Estudo completo</h2><strong>R$ 5.000</strong><p>Processamento e relatório do inventário + processamento e relatório da valoração</p></div>
   </div>
   <p>Valores base. Podem aumentar ou diminuir conforme a complexidade e o tamanho do relatório. Marque abaixo o que você precisa.</p>
 </div></header>
@@ -167,7 +167,7 @@ aside h2{font-size:23px;line-height:1.3}
   const marcados = n => [...document.querySelectorAll(`input[name=${n}]:checked`)].map(e => e.value);
   const dataBR = () => val('data').split('-').reverse().join('/');
 
-  const PRECOS = {s1: 1500, s2: 1500, s3: 1500, s4: 1500}, PACOTE = 6000;
+  const PRECOS = {s1: 1500, s2: 1500, s3: 1500, s4: 1500}, PACOTE = 5000;
   const ids = Object.keys(PRECOS);
   const completo = () => ids.every(i => $(i).checked);
   const servicos = () => {
