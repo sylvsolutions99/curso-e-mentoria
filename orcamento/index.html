@@ -44,6 +44,7 @@ form{background:var(--faixa);border-radius:4px;padding:clamp(20px,3vw,38px);disp
 fieldset{border:0;padding:0}
 legend,.t{font-weight:600;font-size:21px;line-height:1.35;padding:0;margin-bottom:12px}
 .dica{font-size:16px;color:var(--texto);margin:-6px 0 12px}
+.dica.erro{color:#f2a58f;font-weight:600}
 .ops{display:flex;flex-wrap:wrap;gap:10px}
 .ops label{position:relative;display:flex;align-items:center;min-height:46px;padding:9px 16px;border:1px solid #5f7868;border-radius:3px;font-size:17px;line-height:1.35;cursor:pointer}
 .ops label:hover{background:#16291e}
@@ -118,7 +119,7 @@ aside h2{font-size:23px;line-height:1.3}
     <label class="campo" for="uf">Estado<select id="uf"><option value="">Escolha o estado</option></select></label>
     <label class="campo" for="mun">Município<select id="mun" disabled><option value="">Escolha antes o estado</option></select></label>
   </div></fieldset>
-  <fieldset><legend>Para quando você precisa?</legend><p class="dica" id="prazo">O prazo mínimo é de 5 dias corridos.</p><div class="dois">
+  <fieldset><legend>Para quando você precisa?</legend><p class="dica" id="prazo" role="status">O prazo mínimo é de 5 dias corridos.</p><div class="dois">
     <label class="campo" for="data">Escolha a data<input type="date" id="data" aria-describedby="prazo"></label>
     <div class="ops fim"><label><input type="checkbox" id="semdata">Sem data definida</label></div>
   </div></fieldset>
@@ -221,8 +222,21 @@ aside h2{font-size:23px;line-height:1.3}
   $('data').min = [minimo.getFullYear(), String(minimo.getMonth() + 1).padStart(2, '0'), String(minimo.getDate()).padStart(2, '0')].join('-');
   const minimoBR = $('data').min.split('-').reverse().join('/');
   $('prazo').textContent = `O prazo mínimo é de 5 dias corridos. Escolha a partir de ${minimoBR}.`;
-  $('data').addEventListener('click', () => { try { $('data').showPicker(); } catch {} });
-  $('data').addEventListener('input', () => { if (val('data')) $('semdata').checked = false; });
+  const abrir = () => { try { $('data').showPicker(); } catch {} };
+  $('data').addEventListener('click', abrir);
+  // Só pelo calendário, que trava os dias antes do mínimo. Digitar fica bloqueado.
+  $('data').addEventListener('keydown', e => {
+    if (['Tab', 'Escape', 'Backspace', 'Delete'].includes(e.key)) return;
+    e.preventDefault();
+    if (e.key === 'Enter' || e.key === ' ') abrir();
+  });
+  $('data').addEventListener('input', () => {
+    // Alguns celulares deixam tocar nos dias travados: nesse caso a data não entra
+    const cedo = val('data') && val('data') < $('data').min;
+    if (cedo) $('data').value = '';
+    $('prazo').className = cedo ? 'dica erro' : 'dica';
+    if (val('data')) $('semdata').checked = false;
+  });
   $('semdata').addEventListener('input', () => { if ($('semdata').checked) $('data').value = ''; });
   $('tudo').addEventListener('input', e => ids.forEach(i => { $(i).checked = e.target.checked; }));
   const ajuda = $('aviso').textContent;
