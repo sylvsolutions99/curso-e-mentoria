@@ -44,7 +44,15 @@ form{background:var(--faixa);border-radius:4px;padding:clamp(20px,3vw,38px);disp
 fieldset{border:0;padding:0}
 legend,.t{font-weight:600;font-size:21px;line-height:1.35;padding:0;margin-bottom:12px}
 .dica{font-size:16px;color:var(--texto);margin:-6px 0 12px}
-.dica.erro{color:#f2a58f;font-weight:600}
+#data{width:100%;min-height:50px;padding:12px 14px;text-align:left;font:18px/1.4 var(--tex);color:var(--texto);background:var(--papel);border:1px solid #5f7868;border-radius:3px;cursor:pointer}
+#data:not([value=""]){color:var(--tinta)}
+#data,#cal button{-webkit-tap-highlight-color:transparent}.semd{align-self:start}@media(min-width:521px){.semd{margin-top:34px}}
+#cal{border:1px solid #5f7868;border-radius:3px;background:var(--papel);padding:10px 8px;font-weight:400}
+#cal button{min-height:44px;padding:0;border:0;border-radius:3px;background:none;color:var(--tinta);font:600 17px/1 var(--tex);cursor:pointer}
+.mes{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center}#cal .mes button{font-size:28px}
+.sem,.num{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}.sem i{font:400 14px/2 var(--tex);color:var(--texto)}
+#cal button:hover:enabled{background:#16291e}#cal button[aria-pressed=true]{background:var(--botao);color:#fff}
+#cal button:disabled{color:#4d5f54;font-weight:400;cursor:not-allowed}#cal .num button:disabled{text-decoration:line-through}
 .ops{display:flex;flex-wrap:wrap;gap:10px}
 .ops label{position:relative;display:flex;align-items:center;min-height:46px;padding:9px 16px;border:1px solid #5f7868;border-radius:3px;font-size:17px;line-height:1.35;cursor:pointer}
 .ops label:hover{background:#16291e}
@@ -120,8 +128,14 @@ aside h2{font-size:23px;line-height:1.3}
     <label class="campo" for="mun">Município<select id="mun" disabled><option value="">Escolha antes o estado</option></select></label>
   </div></fieldset>
   <fieldset><legend>Para quando você precisa?</legend><p class="dica" id="prazo" role="status">O prazo mínimo é de 5 dias corridos.</p><div class="dois">
-    <label class="campo" for="data">Escolha a data<input type="date" id="data" aria-describedby="prazo"></label>
-    <div class="ops fim"><label><input type="checkbox" id="semdata">Sem data definida</label></div>
+    <div class="campo"><span id="rdata">Escolha a data</span>
+      <button type="button" id="data" value="" aria-labelledby="rdata data" aria-describedby="prazo" aria-expanded="false" aria-controls="cal">Abrir o calendário</button>
+      <div id="cal" role="group" aria-label="Calendário" hidden>
+        <div class="mes"><button type="button" id="antes" aria-label="Mês anterior">‹</button><b id="mes" aria-live="polite"></b><button type="button" id="depois" aria-label="Próximo mês">›</button></div>
+        <div class="sem" aria-hidden="true"><i>dom</i><i>seg</i><i>ter</i><i>qua</i><i>qui</i><i>sex</i><i>sáb</i></div>
+        <div class="num" id="num"></div>
+      </div></div>
+    <div class="ops semd"><label><input type="checkbox" id="semdata">Sem data definida</label></div>
   </div></fieldset>
   <fieldset id="g-fim"><legend>Para que é o estudo? (opcional)</legend><div class="ops">
     <label><input type="radio" id="f1" name="fim" value="Supressão de vegetação">Supressão de vegetação</label>
@@ -160,29 +174,6 @@ aside h2{font-size:23px;line-height:1.3}
 </form>
 </main>
 <script>
-  // Celulares reabrem a aba guardada sem buscar a página de novo. Ao voltar para ela, confere se
-  // mudou alguma coisa no site (ou se virou o dia) e recarrega, se a pessoa ainda não preencheu nada.
-  {
-    const texto = d => d.documentElement.textContent.replace(/\s+/g, ' ').trim();
-    const aberta = texto(document), dia = new Date().toDateString();
-    let mexeu = false, vez = 0;
-    document.addEventListener('input', () => { mexeu = true; });
-    const confere = async () => {
-      if (mexeu || document.hidden || Date.now() - vez < 5000) return;
-      vez = Date.now();
-      try {
-        const r = await fetch(location.pathname, { cache: 'no-store' });
-        if (!r.ok) return;
-        const nova = texto(new DOMParser().parseFromString(await r.text(), 'text/html'));
-        const marca = new Date().toDateString() + nova.length + nova.slice(-4000);
-        if ((nova === aberta && dia === new Date().toDateString()) || mexeu || sessionStorage.versao === marca) return;
-        sessionStorage.versao = marca;
-        location.reload();
-      } catch {}
-    };
-    addEventListener('pageshow', confere);
-    document.addEventListener('visibilitychange', confere);
-  }
 {
   const WHATSAPP = '5594991673428';
   const $ = id => document.getElementById(id);
@@ -240,32 +231,57 @@ aside h2{font-size:23px;line-height:1.3}
   $('uf').addEventListener('input', () => listaMunicipios());
 
   const hoje = new Date();
-  // Prazo mínimo: 5 dias corridos a partir do dia em que a pessoa abre a página
-  const minimo = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + 5);
-  $('data').min = [minimo.getFullYear(), String(minimo.getMonth() + 1).padStart(2, '0'), String(minimo.getDate()).padStart(2, '0')].join('-');
-  const minimoBR = $('data').min.split('-').reverse().join('/');
-  $('prazo').textContent = `O prazo mínimo é de 5 dias corridos. Escolha a partir de ${minimoBR}.`;
-  const abrir = () => { try { $('data').showPicker(); } catch {} };
-  $('data').addEventListener('click', abrir);
-  // Só pelo calendário, que trava os dias antes do mínimo. Digitar fica bloqueado.
-  $('data').addEventListener('keydown', e => {
-    if (['Tab', 'Escape', 'Backspace', 'Delete'].includes(e.key)) return;
-    e.preventDefault();
-    if (e.key === 'Enter' || e.key === ' ') abrir();
+  // Calendário da própria página: o do celular deixa tocar nos dias antes do prazo.
+  // Prazo mínimo: 5 dias corridos a partir do dia em que a pessoa está na página
+  const iso = d => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+  let minimo, mes;
+  const prazo = () => {
+    const h = new Date();
+    minimo = new Date(h.getFullYear(), h.getMonth(), h.getDate() + 5);
+    $('prazo').textContent = `O prazo mínimo é de 5 dias corridos. Escolha a partir de ${iso(minimo).split('-').reverse().join('/')}.`;
+  };
+  const poeData = v => {
+    $('data').setAttribute('value', v);
+    $('data').textContent = v ? dataBR() : 'Abrir o calendário';
+  };
+  const desenha = () => {
+    const a = mes.getFullYear(), m = mes.getMonth();
+    $('mes').textContent = mes.toLocaleDateString('pt-BR', {month: 'long', year: 'numeric'});
+    $('antes').disabled = mes <= minimo;
+    $('num').replaceChildren(...Array.from({length: new Date(a, m + 1, 0).getDate()}, (_, i) => {
+      const d = new Date(a, m, i + 1), x = document.createElement('button');
+      x.type = 'button'; x.textContent = i + 1; x.value = iso(d); x.disabled = d < minimo;
+      x.setAttribute('aria-label', d.toLocaleDateString('pt-BR', {day: 'numeric', month: 'long', year: 'numeric'}));
+      x.setAttribute('aria-pressed', x.value === val('data'));
+      if (!i) x.style.gridColumnStart = d.getDay() + 1;
+      return x;
+    }));
+  };
+  const mostra = abre => { $('cal').hidden = !abre; $('data').setAttribute('aria-expanded', abre); };
+  prazo(); poeData('');
+  $('data').addEventListener('click', () => {
+    if (!$('cal').hidden) return mostra(false);
+    prazo();
+    const base = val('data') ? new Date(val('data') + 'T12:00') : minimo;
+    mes = new Date(base.getFullYear(), base.getMonth(), 1);
+    desenha(); mostra(true);
   });
-  $('data').addEventListener('input', () => {
-    // Alguns celulares deixam tocar nos dias travados: nesse caso a data não entra
-    const cedo = val('data') && val('data') < $('data').min;
-    if (cedo) $('data').value = '';
-    $('prazo').className = cedo ? 'dica erro' : 'dica';
-    if (val('data')) $('semdata').checked = false;
+  for (const [id, n] of [['antes', -1], ['depois', 1]]) $(id).addEventListener('click', () => { mes = new Date(mes.getFullYear(), mes.getMonth() + n, 1); desenha(); });
+  $('num').addEventListener('click', e => {
+    const d = e.target.closest('button');
+    if (!d || d.disabled) return;
+    poeData(d.value); $('semdata').checked = false; mostra(false);
+    $('data').focus({preventScroll: true});
+    $('data').dispatchEvent(new Event('input', {bubbles: true}));
   });
-  $('semdata').addEventListener('input', () => { if ($('semdata').checked) $('data').value = ''; });
+  $('cal').addEventListener('keydown', e => { if (e.key === 'Escape') { mostra(false); $('data').focus(); } });
+  $('semdata').addEventListener('input', () => { if ($('semdata').checked) { poeData(''); mostra(false); } });
   $('tudo').addEventListener('input', e => ids.forEach(i => { $(i).checked = e.target.checked; }));
   const ajuda = $('aviso').textContent;
   $('f').addEventListener('input', () => { atualiza(); $('aviso').className = ''; $('aviso').textContent = ajuda; });
   $('f').addEventListener('submit', e => e.preventDefault());
   $('enviar').addEventListener('click', e => {
+    prazo();
     const falta = [
       [!marcados('servico').length, 's1', 'Marque o que você precisa.'],
       [!marcados('dados').length, 'd1', 'Marque se os dados já estão em planilha.'],
@@ -273,7 +289,7 @@ aside h2{font-size:23px;line-height:1.3}
       [!marcados('area').length, 'a1', 'Marque o tamanho da área.'],
       [!val('uf'), 'uf', 'Escolha o estado.'],
       [!val('mun') && !$('mun').disabled, 'mun', 'Escolha o município.'],
-      [val('data') && val('data') < $('data').min, 'data', `Escolha uma data a partir de ${minimoBR}.`],
+      [val('data') && val('data') < iso(minimo), 'data', `Escolha uma data a partir de ${iso(minimo).split('-').reverse().join('/')}.`],
       [!val('data') && !$('semdata').checked, 'data', 'Escolha a data ou marque "Sem data definida".']
     ].find(x => x[0]);
     $('aviso').className = falta ? 'erro' : '';
